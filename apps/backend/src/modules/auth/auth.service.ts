@@ -68,8 +68,8 @@ export class AuthService {
 
         await this.usersRepository.save(user);
 
-        // Sign tokens
-        const { accessToken, refreshToken } = await this.generateTokens(user.id, user.username);
+        // // Sign tokens
+        // const { accessToken, refreshToken } = await this.generateTokens(user.id, user.username);
 
         return {
             success: true,
@@ -78,8 +78,8 @@ export class AuthService {
                 username: user.username,
                 name: user.name,
             },
-            accessToken,
-            refreshToken,
+            // accessToken,
+            // refreshToken,
         }
     }
 
