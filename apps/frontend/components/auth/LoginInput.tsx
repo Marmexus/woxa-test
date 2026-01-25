@@ -1,19 +1,14 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from "@/components/ui/field";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { loginSchema, LoginSchema } from "@/schemas/auth.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
-import { Controller, useForm } from "react-hook-form";
-import { useState } from "react";
 import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
 
 export default function LoginInput() {
   const router = useRouter();
@@ -64,9 +59,6 @@ export default function LoginInput() {
               placeholder="Enter your username"
               autoComplete="off"
             />
-            <FieldDescription>
-              Provide a concise title for your bug report.
-            </FieldDescription>
             {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
@@ -85,15 +77,12 @@ export default function LoginInput() {
               autoComplete="off"
               type="password"
             />
-            <FieldDescription>
-              Provide a concise title for your bug report.
-            </FieldDescription>
             {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
       <Button type="submit" disabled={isSubmitting}>
-        {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Login'}
+        {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : "Login"}
       </Button>
       {error && <p className="text-red-500">{error}</p>}
     </form>

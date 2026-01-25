@@ -43,7 +43,6 @@ export class AuthService {
             data: {
                 id: user.id,
                 username: user.username,
-                name: user.name,
             },
             accessToken,
             refreshToken,
@@ -51,7 +50,7 @@ export class AuthService {
     }
 
     async register(registerDto: RegisterDto) {
-        const { username, password, name } = registerDto;
+        const { username, password } = registerDto;
 
         // Find user to prevent duplicate username
         const existUser = await this.usersRepository.findOne({ where: { username } });
@@ -64,7 +63,7 @@ export class AuthService {
         const hashedPassword = await this.bcryptService.hash(password);
 
         // Create user
-        const user = this.usersRepository.create({ username, password: hashedPassword, name });
+        const user = this.usersRepository.create({ username, password: hashedPassword });
 
         await this.usersRepository.save(user);
 
@@ -76,7 +75,6 @@ export class AuthService {
             data: {
                 id: user.id,
                 username: user.username,
-                name: user.name,
             },
             // accessToken,
             // refreshToken,

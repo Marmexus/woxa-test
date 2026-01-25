@@ -13,7 +13,7 @@ export function proxy(request: NextRequest) {
     }
 
     if (isPublicRoute && token) {
-        return NextResponse.redirect(new URL('/portfolio', request.url));
+        return NextResponse.redirect(new URL('/dashboard', request.url));
     }
 
     return NextResponse.next();

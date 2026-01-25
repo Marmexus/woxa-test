@@ -37,10 +37,10 @@ export class AuthController {
       path: '/',
     });
 
-    return res.json({
+    return {
       success: true,
       data: result.data,
-    });
+    };
   }
 
   @Post('register')
