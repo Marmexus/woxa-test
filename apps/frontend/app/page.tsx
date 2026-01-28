@@ -5,7 +5,7 @@ import Review from "@/components/landing-page/Review";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Grow Your Wealth Faster with Woxa",
+  title: "Woxa Wealth Tracker",
   description: "Track your wealth faster with Woxa Wealth Tracker",
   openGraph: {
     title: "Grow Your Wealth Faster with Woxa",
