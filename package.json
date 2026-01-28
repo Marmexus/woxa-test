@@ -4,6 +4,10 @@
   "version": "1.0.0",
   "description": "Woxa test monorepo",
   "scripts": {
-    "dev:infra": "docker compose up -d"
+    "start": "docker compose -f infrastructure/docker-compose.yaml up -d",
+    "start:local": "concurrently -n backend,frontend -c blue,green \"pnpm --filter backend start:dev\" \"pnpm --filter frontend dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
   }
 }

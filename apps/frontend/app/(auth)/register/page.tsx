@@ -1,7 +1,9 @@
 "use client";
 
 import ButtonSwitcher from "@/components/auth/ButtonSwitcher";
+import Logo from "@/components/Logo";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { registerSchema, RegisterSchema } from "@/schemas/auth.schema";
@@ -23,6 +25,7 @@ export default function RegisterInput() {
     defaultValues: {
       username: "",
       password: "",
+      agreeToTerms: false,
     },
   });
 
@@ -33,9 +36,7 @@ export default function RegisterInput() {
       method: "POST",
       body: JSON.stringify(value),
     });
-    console.log(response);
     const data = await response.json();
-    console.log(data);
 
     if (!response.ok) {
       setError(data.message);
@@ -48,7 +49,8 @@ export default function RegisterInput() {
 
   return (
     <div className="flex min-h-screen">
-      <div className="relative hidden lg:flex flex-1 items-center justify-center bg-[#F5F7FC]">
+      <Logo className="hidden lg:flex absolute top-4 left-4 z-10" />
+      <div className="relative hidden lg:flex flex-1 items-center justify-center">
         <Image
           src="/decorative-bg.png"
           alt="Decorative Background"
@@ -64,7 +66,7 @@ export default function RegisterInput() {
           className="object-contain max-w-md"
         />
       </div>
-      <div className="relative flex-1 flex flex-col items-center justify-start lg:justify-center px-3 z-10">
+      <div className="relative bg-white flex-1 flex flex-col items-center justify-start lg:justify-center px-3 z-10">
         <form
           onSubmit={form.handleSubmit(onSubmit)}
           className="w-full max-w-md flex flex-col gap-6 lg:gap-4"
@@ -121,6 +123,26 @@ export default function RegisterInput() {
                 {fieldState.invalid && (
                   <FieldError errors={[fieldState.error]} className="text-xs" />
                 )}
+              </Field>
+            )}
+          />
+          <Controller
+            name="agreeToTerms"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field orientation="horizontal" data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="agree-to-terms" className="font-normal">
+                  <Checkbox
+                    id="agree-to-terms"
+                    name={field.name}
+                    aria-invalid={fieldState.invalid}
+                    checked={field.value}
+                    onCheckedChange={(checked) => {
+                      field.onChange(checked);
+                    }}
+                  />
+                  agree to terms & policy
+                </FieldLabel>
               </Field>
             )}
           />

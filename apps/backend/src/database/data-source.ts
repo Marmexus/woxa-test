@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { DataSource, DataSourceOptions } from 'typeorm';
 
 export const typeOrmOptions: DataSourceOptions = {
@@ -9,7 +10,7 @@ export const typeOrmOptions: DataSourceOptions = {
   database: process.env.POSTGRES_DB,
   entities: [__dirname + '/../**/*.entity{.ts,.js}'],
   migrations: [__dirname + '/../database/migrations/*{.ts,.js}'],
-  synchronize: true,
+  synchronize: true, // For development only
   migrationsRun: false,
 };
 

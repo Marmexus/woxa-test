@@ -1,16 +1,18 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { RefreshToken } from 'src/database/entities/refresh-token.entity';
+import { Users } from 'src/database/entities/users.entity';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
-import { JwtStrategy } from './strategies/jwt.strategy';
-import { Users } from 'src/database/entities/users.entity';
-import { TypeOrmModule } from '@nestjs/typeorm';
 import { BcryptService } from './services/bcrypt.service';
+import { JwtStrategy } from './strategies/jwt.strategy';
+import { JwtRefreshStrategy } from './strategies/jwt-refresh.strategy';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([Users]),
+    TypeOrmModule.forFeature([Users, RefreshToken]),
     JwtModule.registerAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
@@ -26,6 +28,6 @@ import { BcryptService } from './services/bcrypt.service';
     }),
   ],
   controllers: [AuthController],
-  providers: [AuthService, BcryptService, JwtStrategy],
+  providers: [AuthService, BcryptService, JwtStrategy, JwtRefreshStrategy],
 })
-export class AuthModule { }
+export class AuthModule {}

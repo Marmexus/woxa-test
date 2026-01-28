@@ -1,0 +1,30 @@
+# dependencies
+node_modules
+**/node_modules
+.pnpm-store
+
+# build output
+dist
+build
+.next
+out
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# env
+.env
+.env.*
+
+# git
+.git
+.gitignore
+
+# docker
+Dockerfile*
+docker-compose*.yml
+
+# OS
+.DS_Store

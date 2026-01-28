@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: postgres:16
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: 12345678
+      POSTGRES_DB: woxa-wealth-tracker
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - woxa-network
+
+  backend:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile.backend
+    ports:
+      - 4000:4000
+    environment:
+      - NODE_ENV=production
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=test
+      - POSTGRES_PASSWORD=12345678
+      - POSTGRES_DB=woxa-wealth-tracker
+      - ACCESS_TOKEN_SECRET=access-token-super-secret
+      - ACCESS_TOKEN_TTL=300
+      - REFRESH_TOKEN_SECRET=refresh-token-super-secret
+      - REFRESH_TOKEN_TTL=604800
+      - JWT_ISSUER=woxa.wealth.tracker
+      - JWT_AUDIENCE=woxa.user
+      - ASSET_API_URL=https://woxa-stocks-test-data.yuttanar.workers.dev
+    depends_on:
+      - postgres
+    restart: unless-stopped
+    networks:
+      - woxa-network
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile.frontend
+    ports:
+      - 3000:3000
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:4000/api
+      - API_URL=http://backend:4000/api
+    depends_on:
+      - postgres
+      - backend
+    restart: unless-stopped
+    networks:
+      - woxa-network
+
+volumes:
+  pgdata:
+    driver: local
+
+networks:
+  woxa-network:
+    driver: bridge
