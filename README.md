@@ -1,4 +1,4 @@
-ิวิธีรันโปรเจกต์:
+วิธีรันโปรเจกต์:
 
      - 1. clone project จาก github
     https://github.com/Marmexus/woxa-test.git
